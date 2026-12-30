@@ -34,38 +34,38 @@ export interface State { version: 1; dims: Dims; measured: DimKey[]; links: Link
 type DimDef = { key: string; label: string; group: string; value: number; min: number; max: number; source?: string };
 const EST = undefined;
 export const DIMS = [
-  { key: 'wheelbase', label: 'Wheelbase', group: 'Layout', value: 2030, min: 1500, max: 3500, source: 'Stock SJ413, auto-data.net' },
-  { key: 'rideFront', label: 'Ride height, front (axle centre to rail)', group: 'Layout', value: 220, min: -100, max: 600, source: EST },
-  { key: 'rideRear', label: 'Ride height, rear (axle centre to rail)', group: 'Layout', value: 220, min: -100, max: 600, source: EST },
-  { key: 'tyreDia', label: 'Tyre diameter', group: 'Layout', value: 838, min: 500, max: 1200, source: EST },
-  { key: 'tyreWidth', label: 'Tyre width', group: 'Layout', value: 300, min: 120, max: 500, source: EST },
-  { key: 'railHeight', label: 'Rail height', group: 'Samurai frame', value: 100, min: 30, max: 250, source: EST },
-  { key: 'railWidth', label: 'Rail width', group: 'Samurai frame', value: 50, min: 20, max: 150, source: EST },
-  { key: 'widthFront', label: 'Outside width, front', group: 'Samurai frame', value: 700, min: 300, max: 1400, source: EST },
-  { key: 'widthMid', label: 'Outside width, middle', group: 'Samurai frame', value: 760, min: 300, max: 1400, source: EST },
-  { key: 'widthRear', label: 'Outside width, rear', group: 'Samurai frame', value: 760, min: 300, max: 1400, source: EST },
-  { key: 'kickFront', label: 'Kick-up over front axle', group: 'Samurai frame', value: 90, min: -100, max: 400, source: EST },
-  { key: 'kickRear', label: 'Kick-up over rear axle', group: 'Samurai frame', value: 120, min: -100, max: 400, source: EST },
-  { key: 'overFront', label: 'Rail ahead of front axle', group: 'Samurai frame', value: 480, min: 100, max: 1200, source: EST },
-  { key: 'overRear', label: 'Rail behind rear axle', group: 'Samurai frame', value: 650, min: 100, max: 1500, source: EST },
-  { key: 'cross1', label: 'Crossmember 1, behind front axle', group: 'Samurai frame', value: 450, min: 0, max: 3500, source: EST },
-  { key: 'cross2', label: 'Crossmember 2, behind front axle', group: 'Samurai frame', value: 1050, min: 0, max: 3500, source: EST },
-  { key: 'cross3', label: 'Crossmember 3, behind front axle', group: 'Samurai frame', value: 1650, min: 0, max: 3500, source: EST },
-  { key: 'frontWms', label: 'Width between wheel faces', group: 'Y60 front axle', value: 1560, min: 1000, max: 2200, source: EST },
-  { key: 'frontTube', label: 'Tube diameter', group: 'Y60 front axle', value: 85, min: 40, max: 200, source: EST },
-  { key: 'frontDiffY', label: 'Diff offset (+ left, - right)', group: 'Y60 front axle', value: -220, min: -700, max: 700, source: EST },
-  { key: 'frontDiffDia', label: 'Diff housing diameter', group: 'Y60 front axle', value: 300, min: 100, max: 500, source: EST },
-  { key: 'frontPinion', label: 'Pinion angle, up from level (deg)', group: 'Y60 front axle', value: 3, min: -30, max: 45, source: EST },
-  { key: 'rearWms', label: 'Width between wheel faces', group: 'Y60 rear axle', value: 1560, min: 1000, max: 2200, source: EST },
-  { key: 'rearTube', label: 'Tube diameter', group: 'Y60 rear axle', value: 90, min: 40, max: 200, source: EST },
-  { key: 'rearDiffY', label: 'Diff offset (+ left, - right)', group: 'Y60 rear axle', value: 0, min: -700, max: 700, source: EST },
-  { key: 'rearDiffDia', label: 'Diff housing diameter', group: 'Y60 rear axle', value: 300, min: 100, max: 500, source: EST },
-  { key: 'rearPinion', label: 'Pinion angle, up from level (deg)', group: 'Y60 rear axle', value: 5, min: -30, max: 45, source: EST },
+  { key: 'wheelbase', label: 'Rozstaw osi', group: 'Układ', value: 2030, min: 1500, max: 3500, source: 'Seryjny SJ413, auto-data.net' },
+  { key: 'rideFront', label: 'Wysokość, przód (oś mostu do podłużnicy)', group: 'Układ', value: 220, min: -100, max: 600, source: EST },
+  { key: 'rideRear', label: 'Wysokość, tył (oś mostu do podłużnicy)', group: 'Układ', value: 220, min: -100, max: 600, source: EST },
+  { key: 'tyreDia', label: 'Średnica opony', group: 'Układ', value: 838, min: 500, max: 1200, source: EST },
+  { key: 'tyreWidth', label: 'Szerokość opony', group: 'Układ', value: 300, min: 120, max: 500, source: EST },
+  { key: 'railHeight', label: 'Wysokość podłużnicy', group: 'Rama Samuraia', value: 100, min: 30, max: 250, source: EST },
+  { key: 'railWidth', label: 'Szerokość podłużnicy', group: 'Rama Samuraia', value: 50, min: 20, max: 150, source: EST },
+  { key: 'widthFront', label: 'Szerokość zewnętrzna, przód', group: 'Rama Samuraia', value: 700, min: 300, max: 1400, source: EST },
+  { key: 'widthMid', label: 'Szerokość zewnętrzna, środek', group: 'Rama Samuraia', value: 760, min: 300, max: 1400, source: EST },
+  { key: 'widthRear', label: 'Szerokość zewnętrzna, tył', group: 'Rama Samuraia', value: 760, min: 300, max: 1400, source: EST },
+  { key: 'kickFront', label: 'Wygięcie ramy nad przednim mostem', group: 'Rama Samuraia', value: 90, min: -100, max: 400, source: EST },
+  { key: 'kickRear', label: 'Wygięcie ramy nad tylnym mostem', group: 'Rama Samuraia', value: 120, min: -100, max: 400, source: EST },
+  { key: 'overFront', label: 'Podłużnica przed przednim mostem', group: 'Rama Samuraia', value: 480, min: 100, max: 1200, source: EST },
+  { key: 'overRear', label: 'Podłużnica za tylnym mostem', group: 'Rama Samuraia', value: 650, min: 100, max: 1500, source: EST },
+  { key: 'cross1', label: 'Poprzeczka 1, za przednim mostem', group: 'Rama Samuraia', value: 450, min: 0, max: 3500, source: EST },
+  { key: 'cross2', label: 'Poprzeczka 2, za przednim mostem', group: 'Rama Samuraia', value: 1050, min: 0, max: 3500, source: EST },
+  { key: 'cross3', label: 'Poprzeczka 3, za przednim mostem', group: 'Rama Samuraia', value: 1650, min: 0, max: 3500, source: EST },
+  { key: 'frontWms', label: 'Szerokość między płaszczyznami kół', group: 'Przedni most Y60', value: 1560, min: 1000, max: 2200, source: EST },
+  { key: 'frontTube', label: 'Średnica pochwy', group: 'Przedni most Y60', value: 85, min: 40, max: 200, source: EST },
+  { key: 'frontDiffY', label: 'Przesunięcie dyferencjału (+ lewo, - prawo)', group: 'Przedni most Y60', value: -220, min: -700, max: 700, source: EST },
+  { key: 'frontDiffDia', label: 'Średnica obudowy dyferencjału', group: 'Przedni most Y60', value: 300, min: 100, max: 500, source: EST },
+  { key: 'frontPinion', label: 'Kąt wałka ataku, w górę od poziomu (°)', group: 'Przedni most Y60', value: 3, min: -30, max: 45, source: EST },
+  { key: 'rearWms', label: 'Szerokość między płaszczyznami kół', group: 'Tylny most Y60', value: 1560, min: 1000, max: 2200, source: EST },
+  { key: 'rearTube', label: 'Średnica pochwy', group: 'Tylny most Y60', value: 90, min: 40, max: 200, source: EST },
+  { key: 'rearDiffY', label: 'Przesunięcie dyferencjału (+ lewo, - prawo)', group: 'Tylny most Y60', value: 0, min: -700, max: 700, source: EST },
+  { key: 'rearDiffDia', label: 'Średnica obudowy dyferencjału', group: 'Tylny most Y60', value: 300, min: 100, max: 500, source: EST },
+  { key: 'rearPinion', label: 'Kąt wałka ataku, w górę od poziomu (°)', group: 'Tylny most Y60', value: 5, min: -30, max: 45, source: EST },
 ] as const satisfies readonly DimDef[];
 export type DimKey = (typeof DIMS)[number]['key'];
 
 export const JOINT_TYPES: [string, number][] = [
-  ['Strict hinge', 0.5], ['Rubber bushing', 7], ['Poly bushing', 4], ['Heim joint', 20], ['Johnny Joint', 30],
+  ['Sztywny zawias', 0.5], ['Tuleja gumowa', 7], ['Tuleja poliuretanowa', 4], ['Przegub kulowy (Heim)', 20], ['Johnny Joint', 30],
 ];
 
 export const defaultDims = () => Object.fromEntries(DIMS.map((d) => [d.key, d.value])) as Dims;
@@ -140,19 +140,19 @@ export function preset(kind: Preset, axle: AxleId, d: Dims): Link[] {
   const yc = d.widthMid / 2 - d.railWidth / 2, yi = d.widthMid / 2 - d.railWidth - 35;
   const mk = (n: string, a: Vec3, b: Vec3) => makeLink(n, axle, a, b, d);
   const pair = (n: string, a: Vec3, b: Vec3) => {
-    const l = mk(`${n} left`, a, b), r = mk(`${n} right`, [a[0], -a[1], a[2]], [b[0], -b[1], b[2]]);
+    const l = mk(`${n} lewy`, a, b), r = mk(`${n} prawy`, [a[0], -a[1], a[2]], [b[0], -b[1], b[2]]);
     l.pair = r.id; r.pair = l.id;
     return [l, r];
   };
   // Front links pass under the crossmember behind the axle, so both sets sit lower.
   const [zl, zu] = axle === 'front' ? [-120, -20] : [-40, 50];
-  const lowers = pair('Lower', [ax + s * 800, yc, zl], [s * 40, 440, -60]);
+  const lowers = pair('Dolny', [ax + s * 800, yc, zl], [s * 40, 440, -60]);
   const top = ad.diffR + 30;
-  if (kind === '4link') return [...lowers, ...pair('Upper', [ax + s * 580, yi, zu], [0, 100, top])];
+  if (kind === '4link') return [...lowers, ...pair('Górny', [ax + s * 580, yi, zu], [0, 100, top])];
   const side = ad.diffY < 0 ? -1 : 1;
   return [
     ...lowers,
-    mk('Upper', [ax + s * 650, side * yi, zu], [0, ad.diffY || 100, top]),
+    mk('Górny', [ax + s * 650, side * yi, zu], [0, ad.diffY || 100, top]),
     mk('Panhard', [ax - s * 130, (axle === 'front' ? d.widthFront : d.widthRear) / 2 - d.railWidth / 2, -40], [-s * 130, -430, 90]),
   ];
 }
@@ -165,11 +165,11 @@ export function defaultState(): State {
 /** Rebuild a state from untrusted JSON (file or shared link), keeping only valid values. */
 export function parseState(raw: unknown): State {
   const o = raw as any;
-  if (!o || typeof o !== 'object' || o.version !== 1 || !Array.isArray(o.links)) throw new Error('This is not a suspension planner file.');
+  if (!o || typeof o !== 'object' || o.version !== 1 || !Array.isArray(o.links)) throw new Error('To nie jest plik planera zawieszenia.');
   const num = (v: unknown, def: number, lo: number, hi: number) =>
     typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : def;
   const vec = (v: any): Vec3 => {
-    if (!Array.isArray(v) || v.length !== 3 || !v.every((n) => Number.isFinite(n))) throw new Error('A link has an invalid position.');
+    if (!Array.isArray(v) || v.length !== 3 || !v.every((n) => Number.isFinite(n))) throw new Error('Jeden z wahaczy ma nieprawidłowe położenie.');
     return v.map((n) => num(n, 0, -10000, 10000)) as Vec3;
   };
   const hinge = (h: any): Hinge => ({
@@ -185,11 +185,11 @@ export function parseState(raw: unknown): State {
     contact: o.settings?.contact !== false,
   };
   s.links = o.links.slice(0, 40).map((l: any): Link => ({
-    id: String(l.id).slice(0, 20), name: String(l.name ?? 'Link').slice(0, 40), axle: l.axle === 'front' ? 'front' : 'rear',
+    id: String(l.id).slice(0, 20), name: String(l.name ?? 'Wahacz').slice(0, 40), axle: l.axle === 'front' ? 'front' : 'rear',
     a: vec(l.a), b: vec(l.b), length: num(l.length, 500, 10, 5000), hingeA: hinge(l.hingeA), hingeB: hinge(l.hingeB),
     pair: typeof l.pair === 'string' ? l.pair : null,
   }));
-  if (new Set(s.links.map((l) => l.id)).size !== s.links.length) throw new Error('Two links share the same id.');
+  if (new Set(s.links.map((l) => l.id)).size !== s.links.length) throw new Error('Dwa wahacze mają ten sam identyfikator.');
   for (const l of s.links) if (s.links.find((m) => m.id === l.pair)?.pair !== l.id || l.pair === l.id) l.pair = null;
   return s;
 }

@@ -1,7 +1,7 @@
-import { CELL, RAD, Status, type SweepResult } from './kin';
+import { CELL, RAD, Status, fmt, type SweepResult } from './kin';
 
 export const COLORS = { ok: '#3987e5', joint: '#d95926', contact: '#199e70', none: '#383835' };
-const M = { l: 46, r: 10, t: 10, b: 36 };
+const M = { l: 54, r: 10, t: 10, b: 36 };
 
 /** Height/roll map of the allowed range. Click or drag to pose the axle. */
 export class RangeMap {
@@ -31,7 +31,7 @@ export class RangeMap {
     if (!p || !r) { this.tip.hidden = true; return; }
     const i = Math.round((1 - p.fy) * (r.nh - 1)), j = Math.round(p.fx * (r.nr - 1)), k = (i * r.nr + j) * CELL;
     const s = r.cells[k] as Status;
-    this.tip.textContent = `${p.heave >= 0 ? 'Up' : 'Down'} ${Math.abs(p.heave).toFixed(0)} mm, roll ${(p.roll / RAD).toFixed(1)}°. ${this.describe(r.cells[k + 2], s)}`;
+    this.tip.textContent = `${p.heave >= 0 ? 'W górę' : 'W dół'} ${Math.abs(p.heave).toFixed(0)} mm, przechył ${fmt(p.roll / RAD, 1)}°. ${this.describe(r.cells[k + 2], s)}`;
     this.tip.hidden = false;
     const x = e.clientX - this.cv.getBoundingClientRect().left;
     this.tip.style.left = `${Math.min(x, this.cv.clientWidth - 170)}px`;
@@ -46,7 +46,7 @@ export class RangeMap {
     g.font = '11px system-ui, sans-serif';
     g.fillStyle = '#232322'; g.fillRect(M.l, M.t, w, h);
     if (!res) {
-      g.fillStyle = '#c3c2b7'; g.textAlign = 'center'; g.fillText('No motion range for this layout', M.l + w / 2, M.t + h / 2);
+      g.fillStyle = '#c3c2b7'; g.textAlign = 'center'; g.fillText('Brak zakresu ruchu dla tego układu', M.l + w / 2, M.t + h / 2);
       return;
     }
     const X = (j: number) => M.l + (j / res.nr) * w, Y = (i: number) => M.t + h - (i / res.nh) * h;
@@ -66,8 +66,8 @@ export class RangeMap {
     g.textAlign = 'center'; g.textBaseline = 'top';
     const deg = res.roll / RAD, st = deg > 20 ? 10 : 5;
     for (let r = -Math.floor(deg / st) * st; r <= deg; r += st) { line(px(r * RAD), M.t, px(r * RAD), M.t + h); g.fillText(`${r}°`, px(r * RAD), M.t + h + 5); }
-    g.fillText('Axle roll (+ left wheel up)', M.l + w / 2, M.t + h + 20);
-    g.save(); g.translate(10, M.t + h / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText('Axle height, mm', 0, 0); g.restore();
+    g.fillText('Przechył mostu (+ lewe koło w górę)', M.l + w / 2, M.t + h + 20);
+    g.save(); g.translate(10, M.t + h / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText('Wysokość mostu, mm', 0, 0); g.restore();
     g.beginPath(); g.arc(px(this.at.roll), py(this.at.heave), 5, 0, 7);
     g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#1a1a19'; g.stroke();
   }

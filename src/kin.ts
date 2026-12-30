@@ -2,6 +2,8 @@ import { Solver } from './wasm/solver.js';
 import { axleDims, frameBoxes, hingeAxis, nominal, type AxleId, type State, type Vec3 } from './model';
 
 export const RAD = Math.PI / 180;
+/** Number with a Polish decimal comma. */
+export const fmt = (n: number, digits = 0) => (n.toFixed(digits).replace(/^-(0(\.0+)?)$/, '$1')).replace('.', ',');
 export enum Status { Ok, Contact, Joint, Unreachable, NotVisited }
 
 export interface SolverInput { links: Float64Array; nominal: Float64Array; boxes: Float64Array; shape: Float64Array; tolerance: number; contact: boolean }
